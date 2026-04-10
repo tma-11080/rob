@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Roblox Asset Viewer</title>
+
+<style>
+body {
+    background: #000;
+    color: #0ff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+}
+
+h1 {
+    color: #9d00ff;
+    text-shadow: 0 0 10px #9d00ff;
+}
+
+input {
+    background: black;
+    border: 2px solid #0ff;
+    color: #0ff;
+    padding: 10px;
+    width: 300px;
+    outline: none;
+    box-shadow: 0 0 10px #0ff;
+}
+
+button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    background: black;
+    border: 2px solid #9d00ff;
+    color: #9d00ff;
+    cursor: pointer;
+    box-shadow: 0 0 10px #9d00ff;
+}
+
+button:hover {
+    background: #9d00ff;
+    color: black;
+}
+
+#image-container {
+    margin-top: 30px;
+}
+
+img {
+    max-width: 400px;
+    border: 2px solid #0ff;
+    box-shadow: 0 0 20px #0ff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Roblox Asset Viewer</h1>
+
+<input type="text" id="assetId" placeholder="アセットIDを入力">
+<button onclick="loadImage()">表示</button>
+
+<div id="image-container"></div>
+
+<script>
+async function loadImage() {
+    const id = document.getElementById("assetId").value;
+
+    if (!id || isNaN(id)) {
+        alert("正しいアセットIDを入力してね");
+        return;
+    }
+
+    const url = `https://thumbnails.roblox.com/v1/assets?assetIds=${id}&size=420x420&format=Png&isCircular=false`;
+
+    try {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        const imageUrl = data.data[0].imageUrl;
+
+        if (!imageUrl) {
+            document.getElementById("image-container").innerHTML = "画像が見つからない";
+            return;
+        }
+
+        document.getElementById("image-container").innerHTML =
+            `<img src="${imageUrl}" alt="asset image">`;
+
+    } catch (e) {
+        document.getElementById("image-container").innerHTML = "エラー発生";
+    }
+}
+</script>
+
+</body>
+</html>
